@@ -111,7 +111,7 @@ It refuses to continue when a sensitive file is tracked (`chave-api.dat`, `.apik
 `dist-public/` — the personal build in `dist/` carries the embedded app key and must never be
 published.
 
-Live repo: <https://github.com/Navaneeth-hacker/Tele2Drive> (public, standalone; based on
+Live repo: <https://github.com/Navaneeth-Chandu/Tele2Drive> (public, standalone; based on
 <https://github.com/dimzfrantic/Tele2Drive> and <https://github.com/XerifeTech-code/xerife-teledisco>).
 Releases use the fixed asset names
 `Tele2Drive-Public-Setup.exe` / `Tele2Drive-Public-Portable.exe`, so
@@ -124,7 +124,7 @@ Portuguese sidebar UI.
 
 ## Update notice
 
-`src/atualizacao.js` asks `api.github.com/repos/Navaneeth-hacker/Tele2Drive/releases/latest` whether a
+`src/atualizacao.js` asks `api.github.com/repos/Navaneeth-Chandu/Tele2Drive/releases/latest` whether a
 newer release exists and the renderer shows a banner with a link to it. At most once a day
 (`config.atualizacao.checadoEm`); a failed attempt still counts as an attempt, so an offline or
 rate-limited machine does not hammer the API. "Skip this version" stores `config.atualizacaoIgnorada`

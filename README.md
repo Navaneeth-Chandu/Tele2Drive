@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/UI-English-3DFF9A?style=for-the-badge" alt="English UI">
 </p>
 
-> Built by **Navaneeth-hacker** with native Linux FUSE support, user-level installer, autostart integration, and security hardening. Original concept & upstream credits in [License and credits](#license-and-credits).
+> Built by **Navaneeth-Chandu** with native Linux FUSE support, user-level installer, autostart integration, and security hardening. Original concept & upstream credits in [License and credits](#license-and-credits).
 
 > [!WARNING]
 > **Beta: test it with files you can afford to lose.** The program may still have bugs nobody has
@@ -34,7 +34,7 @@ This standalone repository extends Tele2Drive into a full **Linux-ready** deskto
 - **Autostart on login (enabled on install, toggleable in Options):** writes a valid XDG `~/.config/autostart/` entry (with theme icon and `--oculto`) on install, respects both `X-GNOME-Autostart-enabled=false` and `Hidden=true`, and can be turned off or back on anytime in **Options** or GNOME Startup Applications.
 - **Linux security hardening:** passes WebDAV bearer tokens via an ephemeral `0600` `rclone` config (deleted on unmount/failure) and `RCLONE_RC_PASS` via environment variables (never CLI args), locks down the data dir (`0700`) and config/key files (`0600`), and blocks POSIX path traversal in pending-upload cleanup.
 - **Linux desktop fixes & packaging:** Wayland/Vulkan black-window workaround, native Electron notifications, `AppImage` / `deb` (`Depends: fuse3 | fuse`) / `tar.gz` build targets, SHA-256 verified `rclone` downloader (`npm run fetch:rclone:linux`), and dedicated Linux tests (`test/test-linux.js`).
-- **Update checker:** points to [Navaneeth-hacker/Tele2Drive](https://github.com/Navaneeth-hacker/Tele2Drive) releases.
+- **Update checker:** points to [Navaneeth-Chandu/Tele2Drive](https://github.com/Navaneeth-Chandu/Tele2Drive) releases.
 
 ## What it is
 
@@ -191,7 +191,7 @@ Requires **Node.js 20+** on Windows or Linux.
 Requirements: **Node.js 20+**, **FUSE** (`fuse3` / `fusermount3`), and **rclone** (installed via your package manager or bundled into `vendor/rclone` via `npm run fetch:rclone:linux`).
 
 ```bash
-git clone https://github.com/Navaneeth-hacker/Tele2Drive.git
+git clone https://github.com/Navaneeth-Chandu/Tele2Drive.git
 cd Tele2Drive
 npm install
 npm run fetch:rclone:linux   # optional: downloads & SHA-256 verifies vendor/rclone (amd64/arm64)
@@ -220,7 +220,7 @@ Linux details:
 ### Windows
 
 ```bash
-git clone https://github.com/Navaneeth-hacker/Tele2Drive.git
+git clone https://github.com/Navaneeth-Chandu/Tele2Drive.git
 cd Tele2Drive
 npm install
 ```
@@ -294,7 +294,7 @@ drive's files itself, and a synchronous call freezes everything. Use `fs.promise
 ## License and credits
 
 **Linux FUSE support, user-level installer, autostart integration, security hardening, and packaging:**
-**Navaneeth-hacker**.
+**Navaneeth-Chandu**.
 
 Free to use personally and at work; see [LICENSE](LICENSE) (English) and the original
 [LICENCA.txt](LICENCA.txt) (Portuguese, authoritative). Not affiliated with Telegram.

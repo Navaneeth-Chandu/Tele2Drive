@@ -5,7 +5,7 @@
 
 const https = require('https');
 
-const REPO = 'Navaneeth-hacker/Tele2Drive';
+const REPO = 'Navaneeth-Chandu/Tele2Drive';
 const INTERVALO_MS = 60 * 60 * 1000;        // check at most once an hour
 const TIMEOUT_MS = 8000;
 const URL_PREFIXO = `https://github.com/${REPO}/releases/tag/`;
