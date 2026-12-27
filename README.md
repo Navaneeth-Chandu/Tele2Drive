@@ -5,25 +5,18 @@
 <h1 align="center">Tele2Drive</h1>
 
 <p align="center">
-  <b>Turn Telegram into an unlimited drive on Windows and Linux.</b><br>
-  A drive letter in File Explorer (e.g. <code>T:</code>) or a local FUSE folder on Linux (e.g. <code>~/Tele2Drive</code>), with everything stored in a private channel of your own Telegram account.
+  <b>Cross-platform unlimited cloud drive powered by Telegram — with full Linux FUSE support.</b><br>
+  Mount a private Telegram channel as a local FUSE folder on Linux (e.g. <code>~/Tele2Drive</code>) or a drive letter on Windows (e.g. <code>T:</code>).
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-0.11.1%20beta-2AABEE?style=for-the-badge" alt="Version 0.11.1 beta">
+  <img src="https://img.shields.io/badge/Linux-FUSE%20%2B%20Autostart-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux FUSE and Autostart">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2B2B2B?style=for-the-badge&logo=windows" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/Linux-FUSE%20%28beta%29-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux FUSE beta">
   <img src="https://img.shields.io/badge/UI-English-3DFF9A?style=for-the-badge" alt="English UI">
 </p>
 
-> [!IMPORTANT]
-> **Credits & origin:** This standalone repository (with Linux FUSE support and autostart
-> integration) is based on the original idea and program
-> [Xerife TeleDisco](https://github.com/XerifeTech-code/xerife-teledisco) created by
-> **Xerife Tech** ([youtube.com/@xerifetech](https://www.youtube.com/@xerifetech)), and on the
-> English fork [Tele2Drive](https://github.com/dimzfrantic/Tele2Drive) by **dimzfrantic**.
-> All credit for the original concept, design, and upstream source goes to them.
-> This project is not affiliated with Xerife Tech, dimzfrantic, or Telegram.
+> Built by **Navaneeth-hacker** with native Linux FUSE support, user-level installer, autostart integration, and security hardening. Original concept & upstream credits in [License and credits](#license-and-credits).
 
 > [!WARNING]
 > **Beta: test it with files you can afford to lose.** The program may still have bugs nobody has
@@ -31,6 +24,17 @@
 > Keep anything irreplaceable somewhere else too.
 
 ---
+
+## Highlights of This Edition
+
+This standalone repository extends Tele2Drive into a full **Linux-ready** desktop app while keeping full Windows compatibility:
+
+- **Native Linux FUSE mounting:** mounts to `~/Tele2Drive` (or any custom folder via the **Folder** button) using `fuse3`/`fusermount3` + `rclone`, refuses non-empty folders so local files are never hidden, detects mounts cleanly via `/proc/mounts` (including escaped spaces), and unmounts safely via `SIGTERM` with `fusermount3`/`fusermount` fallback.
+- **One-command user-level installer (`./install-linux.sh`):** installs without `sudo` into `~/.local/share/Tele2Drive`, symlinks `~/.local/bin/tele2drive`, registers the desktop entry and icon, supports `--build`, `--personal`, and `--uninstall`.
+- **Autostart on login (enabled on install, toggleable in Options):** writes a valid XDG `~/.config/autostart/` entry (with theme icon and `--oculto`) on install, respects both `X-GNOME-Autostart-enabled=false` and `Hidden=true`, and can be turned off or back on anytime in **Options** or GNOME Startup Applications.
+- **Linux security hardening:** passes WebDAV bearer tokens via an ephemeral `0600` `rclone` config (deleted on unmount/failure) and `RCLONE_RC_PASS` via environment variables (never CLI args), locks down the data dir (`0700`) and config/key files (`0600`), and blocks POSIX path traversal in pending-upload cleanup.
+- **Linux desktop fixes & packaging:** Wayland/Vulkan black-window workaround, native Electron notifications, `AppImage` / `deb` (`Depends: fuse3 | fuse`) / `tar.gz` build targets, SHA-256 verified `rclone` downloader (`npm run fetch:rclone:linux`), and dedicated Linux tests (`test/test-linux.js`).
+- **Update checker:** points to [Navaneeth-hacker/Tele2Drive](https://github.com/Navaneeth-hacker/Tele2Drive) releases.
 
 ## What it is
 
@@ -289,18 +293,18 @@ drive's files itself, and a synchronous call freezes everything. Use `fs.promise
 
 ## License and credits
 
+**Linux FUSE support, user-level installer, autostart integration, security hardening, and packaging:**
+**Navaneeth-hacker**.
+
 Free to use personally and at work; see [LICENSE](LICENSE) (English) and the original
 [LICENCA.txt](LICENCA.txt) (Portuguese, authoritative). Not affiliated with Telegram.
 
-Original idea and program **Xerife TeleDisco** © 2026 **Xerife Tech** ·
-[youtube.com/@xerifetech](https://www.youtube.com/@xerifetech) ·
-[github.com/XerifeTech-code/xerife-teledisco](https://github.com/XerifeTech-code/xerife-teledisco)
-
-English fork and upstream source **Tele2Drive**: **dimzfrantic** ·
-[github.com/dimzfrantic/Tele2Drive](https://github.com/dimzfrantic/Tele2Drive)
-
-Linux FUSE support, installer, autostart integration, and standalone repo maintenance:
-**Navaneeth-hacker**.
+This project builds on the original idea and upstream source:
+- **Xerife TeleDisco** (original concept & program) © 2026 **Xerife Tech** ·
+  [github.com/XerifeTech-code/xerife-teledisco](https://github.com/XerifeTech-code/xerife-teledisco) ·
+  [youtube.com/@xerifetech](https://www.youtube.com/@xerifetech)
+- **Tele2Drive** (English fork & upstream base) by **dimzfrantic** ·
+  [github.com/dimzfrantic/Tele2Drive](https://github.com/dimzfrantic/Tele2Drive)
 
 Built with [Electron](https://www.electronjs.org/), [GramJS](https://github.com/gram-js/gramjs)
 (MIT), [rclone](https://rclone.org/) (MIT) and [WinFsp](https://winfsp.dev/) (GPLv3 with FLOSS
