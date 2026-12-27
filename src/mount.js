@@ -256,11 +256,11 @@ class Mounter {
       `--temp-dir=${tmpRclone}`,
       // Default: direct upload (cache off). Copies go straight to Telegram without storing
       // anything on the local disk. "With cache" keeps local copies and allows editing in place.
-      ...(comCache ? ['--vfs-cache-mode=full', `--vfs-cache-max-size=${cacheSizeGB || 10}G`, '--vfs-cache-max-age=168h', '--vfs-write-back=3s'] : ['--vfs-cache-mode=off']),
+      ...(comCache ? ['--vfs-cache-mode=full', `--vfs-cache-max-size=${cacheSizeGB || 10}G`, '--vfs-cache-max-age=8760h', '--vfs-write-back=3s'] : ['--vfs-cache-mode=off']),
       '--vfs-read-chunk-size=16M',
       '--vfs-read-chunk-size-limit=256M',
       '--buffer-size=1M', // thumbnails/icons read small ranges: do not prefetch 16 MB per file
-      '--dir-cache-time=10s',
+      '--dir-cache-time=5m',
       '--poll-interval=0',
       '--timeout=2h',
       '--contimeout=30s',
@@ -317,7 +317,7 @@ class Mounter {
       }
     });
     const checkMounted = () => (IS_WIN ? driveExists(letter) : isMountPointMounted(target));
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 360; i++) {
       if (spawnErr || exited) {
         this._removeMountConf();
         if (this.proc === proc) { this.proc = null; this.rc = null; }
